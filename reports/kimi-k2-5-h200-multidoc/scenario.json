@@ -39,13 +39,15 @@
   "model": "kimi-k2.5",
   "objective": "max output tok/s per accelerator subject to the scenario's SLOs",
   "pinned_stack": {
-    "blis": "v0.22.0",
+    "blis": "v0.24.0",
     "data": "embedded",
-    "engine_version": "0.34.0+0fda86a35419",
+    "engine_version": "0.35.0+3b3ffc977c2a",
     "kernel": "unpinned",
     "resolved": {
       "blis": {
-        "sha256": "3da56d00e7caa3368fc1642a38fe4af441ed2a1da5c575b2d67c9d4c2acaa768",
+        "commit": "b6d6537b8ffbf9b713948101601328da8d1e5862",
+        "describe": "b6d6537",
+        "sha256": "e4243517c5717f4940621c8e8e91551c838c3412df78700af7050185a1341e6a",
         "version": "unknown"
       }
     },
