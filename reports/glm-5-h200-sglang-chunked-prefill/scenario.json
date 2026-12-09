@@ -1,0 +1,48 @@
+{
+  "basis": "measured_window",
+  "experiment": {
+    "description": "",
+    "name": "glm-5-h200-sglang-chunked-prefill",
+    "sweeps": [
+      {
+        "name": "chunk-size",
+        "narrative": "Smaller prefill chunks should cost both tail inter-token latency and time-to-first-token, as each prompt then needs more passes."
+      }
+    ]
+  },
+  "gpu_budget": 8,
+  "hardware": "h200",
+  "headroom": 1.0,
+  "interactivity_floor": {},
+  "model": "glm-5",
+  "objective": "max output tok/s per accelerator subject to the scenario's SLOs",
+  "pinned_stack": {
+    "blis": "v0.24.0",
+    "data": "embedded",
+    "engine_version": "1.0.0+c4af57ff93f3",
+    "kernel": "unpinned",
+    "resolved": {
+      "blis": {
+        "commit": "b6d6537b8ffbf9b713948101601328da8d1e5862",
+        "describe": "b6d6537",
+        "sha256": "e4243517c5717f4940621c8e8e91551c838c3412df78700af7050185a1341e6a",
+        "version": "unknown"
+      }
+    },
+    "router": "v1.0.0-blis.6",
+    "router_configs": {
+      "resolved": {
+        "module": "github.com/llm-d/llm-d-router",
+        "version": "v1.0.0-blis.6"
+      }
+    },
+    "substrate": "in-tree"
+  },
+  "run_id": "glm-5-h200-sglang-chunked-prefill",
+  "scope": "cluster; worst instance for TTFT and end-to-end gates",
+  "seed": 42,
+  "slos": {},
+  "workload": {
+    "preset": "multidoc"
+  }
+}

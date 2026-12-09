@@ -1,0 +1,501 @@
+{
+  "basis": "measured_window",
+  "best_overall": {
+    "concurrency": 16,
+    "config": {
+      "chunked_prefill_size": 8192,
+      "concurrency": 16,
+      "context_length": 202752,
+      "dp": 1,
+      "mem_fraction_static": 0.85,
+      "num_instances": 1,
+      "pp": 1,
+      "tp": 8
+    },
+    "disaggregated": false,
+    "engine_origin": {
+      "chunked_prefill_size": "sweep",
+      "context_length": "scenario",
+      "mem_fraction_static": "scenario"
+    },
+    "gpus": 8,
+    "interactivity": 34.863,
+    "interactivity_basis": "result",
+    "itl_p99_ms": 33.043,
+    "itl_p99_ms_aggregate": 33.0434613777768,
+    "label": "1x TP8",
+    "outcome": "served",
+    "output_tokens_per_sec_per_decode_gpu": null,
+    "preemption_count": 0,
+    "servable": true,
+    "sweep": "chunk-size",
+    "tok_per_s_per_user": 30.3,
+    "tokens_per_sec": 496.1,
+    "tokens_per_sec_per_gpu": 62.02,
+    "total_tokens_per_sec_per_gpu": 474.696,
+    "ttft_p99_ms": 10944.9,
+    "ttft_p99_ms_aggregate": 10944.940689999994,
+    "variant": "chunk size 8192"
+  },
+  "description": "",
+  "experimental": false,
+  "interactivity_floor": {
+    "tok_per_s_per_user": null
+  },
+  "model_arch": "MoE",
+  "name": "glm-5-h200-sglang-chunked-prefill",
+  "objective": "max output tok/s per accelerator subject to the scenario's SLOs",
+  "outcomes": {
+    "served": 6
+  },
+  "pareto": {
+    "interval": null,
+    "overall": {
+      "decode": {
+        "members": [],
+        "points": 0,
+        "unrated": 6
+      },
+      "total": {
+        "members": [
+          {
+            "concurrency": 16,
+            "config": {
+              "chunked_prefill_size": 8192,
+              "concurrency": 16,
+              "context_length": 202752,
+              "dp": 1,
+              "mem_fraction_static": 0.85,
+              "num_instances": 1,
+              "pp": 1,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 34.863,
+            "label": "1x TP8",
+            "status": "front",
+            "sweep": "chunk-size",
+            "throughput_per_gpu": 474.696,
+            "variant": "chunk size 8192"
+          },
+          {
+            "concurrency": 8,
+            "config": {
+              "chunked_prefill_size": 8192,
+              "concurrency": 8,
+              "context_length": 202752,
+              "dp": 1,
+              "mem_fraction_static": 0.85,
+              "num_instances": 1,
+              "pp": 1,
+              "tp": 8
+            },
+            "disaggregated": false,
+            "interactivity": 49.132,
+            "label": "1x TP8",
+            "status": "front",
+            "sweep": "chunk-size",
+            "throughput_per_gpu": 356.729,
+            "variant": "chunk size 8192"
+          }
+        ],
+        "points": 6,
+        "unrated": 0
+      }
+    },
+    "sweeps": [
+      {
+        "decode": {
+          "members": [],
+          "points": 0,
+          "unrated": 6
+        },
+        "name": "chunk-size",
+        "total": {
+          "members": [
+            {
+              "concurrency": 16,
+              "config": {
+                "chunked_prefill_size": 8192,
+                "concurrency": 16,
+                "context_length": 202752,
+                "dp": 1,
+                "mem_fraction_static": 0.85,
+                "num_instances": 1,
+                "pp": 1,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 34.863,
+              "label": "1x TP8",
+              "status": "front",
+              "sweep": "chunk-size",
+              "throughput_per_gpu": 474.696,
+              "variant": "chunk size 8192"
+            },
+            {
+              "concurrency": 8,
+              "config": {
+                "chunked_prefill_size": 8192,
+                "concurrency": 8,
+                "context_length": 202752,
+                "dp": 1,
+                "mem_fraction_static": 0.85,
+                "num_instances": 1,
+                "pp": 1,
+                "tp": 8
+              },
+              "disaggregated": false,
+              "interactivity": 49.132,
+              "label": "1x TP8",
+              "status": "front",
+              "sweep": "chunk-size",
+              "throughput_per_gpu": 356.729,
+              "variant": "chunk size 8192"
+            }
+          ],
+          "points": 6,
+          "unrated": 0
+        }
+      }
+    ],
+    "throughput": "total",
+    "x": "interactivity_mean",
+    "y": {
+      "decode": "output_tokens_per_second_per_decode_gpu",
+      "total": "total_tokens_per_second_per_gpu"
+    }
+  },
+  "pinned_stack": {
+    "blis": "v0.24.0",
+    "data": "embedded",
+    "engine_version": "1.0.0+c4af57ff93f3",
+    "kernel": "unpinned",
+    "resolved": {
+      "blis": {
+        "commit": "b6d6537b8ffbf9b713948101601328da8d1e5862",
+        "describe": "b6d6537",
+        "sha256": "e4243517c5717f4940621c8e8e91551c838c3412df78700af7050185a1341e6a",
+        "version": "unknown"
+      }
+    },
+    "router": "v1.0.0-blis.6",
+    "router_configs": {
+      "resolved": {
+        "module": "github.com/llm-d/llm-d-router",
+        "version": "v1.0.0-blis.6"
+      }
+    },
+    "substrate": "in-tree"
+  },
+  "ranking": {
+    "throughput": "total",
+    "used": "scalar"
+  },
+  "refusals": [],
+  "scenario": {
+    "cluster": {
+      "gpus_per_node": 8
+    },
+    "concurrency": [
+      8,
+      16
+    ],
+    "engine": {
+      "context_length": 202752,
+      "mem_fraction_static": 0.85
+    },
+    "engine_version": "1.0.0+c4af57ff93f3",
+    "gpus": 8,
+    "hardware": "h200",
+    "model": "glm-5",
+    "replay": null,
+    "seed": 42,
+    "slo": {},
+    "workload": "multidoc",
+    "workload_spec": null
+  },
+  "scope": "cluster; worst instance for TTFT and end-to-end gates",
+  "slo_ms": {},
+  "sweeps": [
+    {
+      "best": {
+        "concurrency": 16,
+        "config": {
+          "chunked_prefill_size": 8192,
+          "concurrency": 16,
+          "context_length": 202752,
+          "dp": 1,
+          "mem_fraction_static": 0.85,
+          "num_instances": 1,
+          "pp": 1,
+          "tp": 8
+        },
+        "disaggregated": false,
+        "engine_origin": {
+          "chunked_prefill_size": "sweep",
+          "context_length": "scenario",
+          "mem_fraction_static": "scenario"
+        },
+        "gpus": 8,
+        "interactivity": 34.863,
+        "interactivity_basis": "result",
+        "itl_p99_ms": 33.043,
+        "itl_p99_ms_aggregate": 33.0434613777768,
+        "label": "1x TP8",
+        "outcome": "served",
+        "output_tokens_per_sec_per_decode_gpu": null,
+        "preemption_count": 0,
+        "servable": true,
+        "sweep": "chunk-size",
+        "tok_per_s_per_user": 30.3,
+        "tokens_per_sec": 496.1,
+        "tokens_per_sec_per_gpu": 62.02,
+        "total_tokens_per_sec_per_gpu": 474.696,
+        "ttft_p99_ms": 10944.9,
+        "ttft_p99_ms_aggregate": 10944.940689999994,
+        "variant": "chunk size 8192"
+      },
+      "configs": 3,
+      "dropped": [],
+      "name": "chunk-size",
+      "narrative": "Smaller prefill chunks should cost both tail inter-token latency and time-to-first-token, as each prompt then needs more passes.",
+      "outcomes": {
+        "served": 6
+      },
+      "refusals": [],
+      "rows": [
+        {
+          "concurrency": 8,
+          "config": {
+            "chunked_prefill_size": 512,
+            "concurrency": 8,
+            "context_length": 202752,
+            "dp": 1,
+            "mem_fraction_static": 0.85,
+            "num_instances": 1,
+            "pp": 1,
+            "tp": 8
+          },
+          "disaggregated": false,
+          "engine_origin": {
+            "chunked_prefill_size": "sweep",
+            "context_length": "scenario",
+            "mem_fraction_static": "scenario"
+          },
+          "gpus": 8,
+          "interactivity": 42.543,
+          "interactivity_basis": "result",
+          "itl_p99_ms": 26.958,
+          "itl_p99_ms_aggregate": 26.958460287286414,
+          "label": "1x TP8",
+          "outcome": "served",
+          "output_tokens_per_sec_per_decode_gpu": null,
+          "preemption_count": 0,
+          "servable": true,
+          "sweep": "chunk-size",
+          "tok_per_s_per_user": 37.1,
+          "tokens_per_sec": 312.2,
+          "tokens_per_sec_per_gpu": 39.03,
+          "total_tokens_per_sec_per_gpu": 302.175,
+          "ttft_p99_ms": 10335.7,
+          "ttft_p99_ms_aggregate": 10335.71467999999,
+          "variant": ""
+        },
+        {
+          "concurrency": 16,
+          "config": {
+            "chunked_prefill_size": 512,
+            "concurrency": 16,
+            "context_length": 202752,
+            "dp": 1,
+            "mem_fraction_static": 0.85,
+            "num_instances": 1,
+            "pp": 1,
+            "tp": 8
+          },
+          "disaggregated": false,
+          "engine_origin": {
+            "chunked_prefill_size": "sweep",
+            "context_length": "scenario",
+            "mem_fraction_static": "scenario"
+          },
+          "gpus": 8,
+          "interactivity": 28.84,
+          "interactivity_basis": "result",
+          "itl_p99_ms": 43.482,
+          "itl_p99_ms_aggregate": 43.48227734798627,
+          "label": "1x TP8",
+          "outcome": "served",
+          "output_tokens_per_sec_per_decode_gpu": null,
+          "preemption_count": 0,
+          "servable": true,
+          "sweep": "chunk-size",
+          "tok_per_s_per_user": 23.0,
+          "tokens_per_sec": 399.9,
+          "tokens_per_sec_per_gpu": 49.99,
+          "total_tokens_per_sec_per_gpu": 382.627,
+          "ttft_p99_ms": 21989.4,
+          "ttft_p99_ms_aggregate": 21989.36482999999,
+          "variant": ""
+        },
+        {
+          "concurrency": 8,
+          "config": {
+            "chunked_prefill_size": 2048,
+            "concurrency": 8,
+            "context_length": 202752,
+            "dp": 1,
+            "mem_fraction_static": 0.85,
+            "num_instances": 1,
+            "pp": 1,
+            "tp": 8
+          },
+          "disaggregated": false,
+          "engine_origin": {
+            "chunked_prefill_size": "sweep",
+            "context_length": "scenario",
+            "mem_fraction_static": "scenario"
+          },
+          "gpus": 8,
+          "interactivity": 47.693,
+          "interactivity_basis": "result",
+          "itl_p99_ms": 22.972,
+          "itl_p99_ms_aggregate": 22.972324401390093,
+          "label": "1x TP8",
+          "outcome": "served",
+          "output_tokens_per_sec_per_decode_gpu": null,
+          "preemption_count": 0,
+          "servable": true,
+          "sweep": "chunk-size",
+          "tok_per_s_per_user": 43.5,
+          "tokens_per_sec": 356.4,
+          "tokens_per_sec_per_gpu": 44.56,
+          "total_tokens_per_sec_per_gpu": 344.964,
+          "ttft_p99_ms": 6260.6,
+          "ttft_p99_ms_aggregate": 6260.628559999995,
+          "variant": "chunk size 2048"
+        },
+        {
+          "concurrency": 16,
+          "config": {
+            "chunked_prefill_size": 2048,
+            "concurrency": 16,
+            "context_length": 202752,
+            "dp": 1,
+            "mem_fraction_static": 0.85,
+            "num_instances": 1,
+            "pp": 1,
+            "tp": 8
+          },
+          "disaggregated": false,
+          "engine_origin": {
+            "chunked_prefill_size": "sweep",
+            "context_length": "scenario",
+            "mem_fraction_static": "scenario"
+          },
+          "gpus": 8,
+          "interactivity": 33.492,
+          "interactivity_basis": "result",
+          "itl_p99_ms": 35.097,
+          "itl_p99_ms_aggregate": 35.096821199059946,
+          "label": "1x TP8",
+          "outcome": "served",
+          "output_tokens_per_sec_per_decode_gpu": null,
+          "preemption_count": 0,
+          "servable": true,
+          "sweep": "chunk-size",
+          "tok_per_s_per_user": 28.5,
+          "tokens_per_sec": 474.5,
+          "tokens_per_sec_per_gpu": 59.31,
+          "total_tokens_per_sec_per_gpu": 453.967,
+          "ttft_p99_ms": 13142.8,
+          "ttft_p99_ms_aggregate": 13142.839519999994,
+          "variant": "chunk size 2048"
+        },
+        {
+          "concurrency": 8,
+          "config": {
+            "chunked_prefill_size": 8192,
+            "concurrency": 8,
+            "context_length": 202752,
+            "dp": 1,
+            "mem_fraction_static": 0.85,
+            "num_instances": 1,
+            "pp": 1,
+            "tp": 8
+          },
+          "disaggregated": false,
+          "engine_origin": {
+            "chunked_prefill_size": "sweep",
+            "context_length": "scenario",
+            "mem_fraction_static": "scenario"
+          },
+          "gpus": 8,
+          "interactivity": 49.132,
+          "interactivity_basis": "result",
+          "itl_p99_ms": 21.857,
+          "itl_p99_ms_aggregate": 21.857003897042496,
+          "label": "1x TP8",
+          "outcome": "served",
+          "output_tokens_per_sec_per_decode_gpu": null,
+          "preemption_count": 0,
+          "servable": true,
+          "sweep": "chunk-size",
+          "tok_per_s_per_user": 45.8,
+          "tokens_per_sec": 368.6,
+          "tokens_per_sec_per_gpu": 46.08,
+          "total_tokens_per_sec_per_gpu": 356.729,
+          "ttft_p99_ms": 5526.8,
+          "ttft_p99_ms_aggregate": 5526.849639999998,
+          "variant": "chunk size 8192"
+        },
+        {
+          "concurrency": 16,
+          "config": {
+            "chunked_prefill_size": 8192,
+            "concurrency": 16,
+            "context_length": 202752,
+            "dp": 1,
+            "mem_fraction_static": 0.85,
+            "num_instances": 1,
+            "pp": 1,
+            "tp": 8
+          },
+          "disaggregated": false,
+          "engine_origin": {
+            "chunked_prefill_size": "sweep",
+            "context_length": "scenario",
+            "mem_fraction_static": "scenario"
+          },
+          "gpus": 8,
+          "interactivity": 34.863,
+          "interactivity_basis": "result",
+          "itl_p99_ms": 33.043,
+          "itl_p99_ms_aggregate": 33.0434613777768,
+          "label": "1x TP8",
+          "outcome": "served",
+          "output_tokens_per_sec_per_decode_gpu": null,
+          "preemption_count": 0,
+          "servable": true,
+          "sweep": "chunk-size",
+          "tok_per_s_per_user": 30.3,
+          "tokens_per_sec": 496.1,
+          "tokens_per_sec_per_gpu": 62.02,
+          "total_tokens_per_sec_per_gpu": 474.696,
+          "ttft_p99_ms": 10944.9,
+          "ttft_p99_ms_aggregate": 10944.940689999994,
+          "variant": "chunk size 8192"
+        }
+      ],
+      "runs": 6
+    }
+  ],
+  "totals": {
+    "configs": 3,
+    "configs_refused": 0,
+    "refused": 0,
+    "runs": 6,
+    "servable": 6
+  }
+}
